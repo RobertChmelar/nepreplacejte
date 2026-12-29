@@ -35,7 +35,11 @@ const CONFIG = {
          ENTSO-E — pro zónu CZ jde o ceny denního trhu OTE), CC BY 4.0
    ===================================================================== */
 let EURCZK = CONFIG.eurczk;
-let DATA_ASOF = CONFIG.asof;   // datum platnosti vestavěných dat (fallback)
+let DATA_ASOF = CONFIG.asof;   // datum vestavěného snímku (fallback)
+let eleBenchmarkSource = 'vestavěný příklad · červen 2026';
+let gasBenchmarkSource = 'vestavěný příklad · červen 2026';
+let spotSnapshot = null;
+let liveSpotEur = null;
 const MARGIN_FIX = CONFIG.margin.eleFix;    // Kč/MWh — obvyklá marže dodavatele u fixu
 const MARGIN_SPOT = CONFIG.margin.eleSpot;  // Kč/MWh — obvyklý poplatek u spotu
 
@@ -84,20 +88,19 @@ function fairRange(calNowEur, offset){
 }
 
 /* ---------------- ticker: živá data ---------------- */
-function renderTicker(spotToday, live){
+function renderTicker(){
+  const live = liveSpotEur !== null;
+  const spotToday = live ? Math.round(liveSpotEur*EURCZK) : (spotSnapshot ?? SPOT_TODAY_FALLBACK);
   const items = [
-    ['OTE denní trh dnes Ø', fmt(spotToday)+' Kč/MWh'+(live?' · živě':'')],
-    ['EEX/PXE CAL27 base CZ','~100 EUR/MWh'],
-    ['EEX/PXE CAL28 base CZ','~87 EUR/MWh'],
-    ['Plyn TTF CAL27','~39 EUR/MWh'],
-    ['Férový fix plyn (komodita)', fmt(GAS_FAIR[0])+'–'+fmt(GAS_FAIR[1])+' Kč/MWh'],
-    ['Férový fix elektřina (silová)', fmt(ELE_FAIR[0])+'–'+fmt(ELE_FAIR[1])+' Kč/MWh'],
+    [live ? 'OTE denní trh dnes Ø' : spotSnapshot !== null ? 'OTE poslední dostupný Ø' : 'OTE denní trh Ø · 11. 6. 2026', fmt(spotToday)+' Kč/MWh'+(live?' · živě':'')],
+    ['Orientační fix plyn (komodita) · '+gasBenchmarkSource, fmt(GAS_FAIR[0])+'–'+fmt(GAS_FAIR[1])+' Kč/MWh'],
+    ['Orientační fix elektřina (silová) · '+eleBenchmarkSource, fmt(ELE_FAIR[0])+'–'+fmt(ELE_FAIR[1])+' Kč/MWh'],
     ['Spot Ø 2025 (OTE)','2 400 Kč/MWh']
   ];
   let html = items.map(i=>`<span>${i[0]} <b>${i[1]}</b></span>`).join('·');
   document.getElementById('ticker').innerHTML = html + ' · ' + html;
 }
-renderTicker(SPOT_TODAY_FALLBACK,false);
+renderTicker();
 
 /* ---------------- externí data z pipeline ----------------
    GitHub Action denně publikuje data/data.json — pokud existuje,
@@ -112,20 +115,24 @@ renderTicker(SPOT_TODAY_FALLBACK,false);
     if(!r.ok) return;                       // pipeline ještě neběží → fallback
     const d = await r.json();
     if(d.eurczk) EURCZK = d.eurczk;
-    if(d.asof)   DATA_ASOF = new Date(d.asof).toLocaleDateString('cs-CZ');
+    const snapshotDate = d.asof && Number.isFinite(Date.parse(d.asof)) ? new Date(d.asof).toLocaleDateString('cs-CZ') : null;
+    if(snapshotDate) DATA_ASOF = snapshotDate;
+    const sourceLabel = snapshotDate ? 'datový snímek '+snapshotDate : 'datum snímku neuvedeno';
     if(d.ele){
       if(d.ele.spot_y)  SPOT_Y = d.ele.spot_y;
       if(d.ele.cal)     CAL = d.ele.cal;
-      if(d.ele.cal_now) CAL_NOW_EUR = d.ele.cal_now;
+      if(d.ele.cal_now){ CAL_NOW_EUR = d.ele.cal_now; eleBenchmarkSource = sourceLabel; }
       ELE_FAIR = fairRange(CAL_NOW_EUR, CONFIG.fairOffset.ele);
     }
     if(d.gas){
       if(d.gas.spot_y_eur) GAS_SPOT_Y_EUR = d.gas.spot_y_eur;
       if(d.gas.cal)        GAS_CAL = d.gas.cal;
-      if(d.gas.cal_now)    GAS_CAL_NOW_EUR = d.gas.cal_now;
+      if(d.gas.cal_now){ GAS_CAL_NOW_EUR = d.gas.cal_now; gasBenchmarkSource = sourceLabel; }
       GAS_FAIR = fairRange(GAS_CAL_NOW_EUR, CONFIG.fairOffset.gas);
     }
-    renderTicker(d.spot_today_czk || SPOT_TODAY_FALLBACK, !!d.spot_today_czk);
+    if(Number.isFinite(d.spot_today_czk)) spotSnapshot = d.spot_today_czk;
+    if(liveSpotEur !== null) window.__spotToday = Math.round(liveSpotEur*EURCZK);
+    renderTicker();
     const el=document.getElementById('asof'); if(el) el.textContent=DATA_ASOF;
   }catch(e){ /* fallback data zůstávají */ }
 })();
@@ -138,8 +145,9 @@ renderTicker(SPOT_TODAY_FALLBACK,false);
     const ps = (d.price||[]).filter(v=>v!==null);
     if(!ps.length) throw 0;
     const eur = ps.reduce((s,v)=>s+v,0)/ps.length;
+    liveSpotEur = eur;
     window.__spotToday = Math.round(eur*EURCZK);
-    renderTicker(window.__spotToday,true);
+    renderTicker();
   }catch(e){ /* fallback už je vykreslen */ }
 })();
 
@@ -416,7 +424,11 @@ async function submitLead(e){
     analysis: collectAnalysisPayload(),
     hp: hp ? hp.value : ''
   };
-  form.querySelectorAll('input,button').forEach(el=>el.disabled=true);
+  const controls=Array.from(form.querySelectorAll('input,button'));
+  const ok=document.getElementById('leadOk');
+  controls.forEach(el=>el.disabled=true);
+  ok.style.display='none';
+  ok.style.color='';
   try{
     const r=await fetch(LEAD_ENDPOINT,{
       method:'POST',
@@ -424,21 +436,24 @@ async function submitLead(e){
       body:JSON.stringify(payload)
     });
     if(!r.ok) throw new Error('HTTP '+r.status);
-    window.gaEvent&&gaEvent('lead_odeslan',{komodita:state.kom});
-    const d=await r.json().catch(()=>({}));
-    const ok=document.getElementById('leadOk');
-    if(d.report_url){
-      ok.innerHTML='✔ Hotovo. Váš report: <a href="'+d.report_url+'" style="color:var(--volt)">otevřít</a>. Kopii posíláme e-mailem.';
-    }else{
-      ok.textContent='✔ Hotovo. Report posíláme na váš e-mail do 24 hodin.';
-    }
+    const d=await r.json();
+    if(d?.ok!==true || typeof d.report_url!=='string') throw new Error('Invalid response');
+    const endpoint=new URL(LEAD_ENDPOINT,location.href);
+    const report=new URL(d.report_url);
+    if(report.origin!==endpoint.origin || !/^\/report\/[0-9a-f]{32}$/i.test(report.pathname) || report.search || report.hash || report.username || report.password) throw new Error('Invalid report URL');
+    const link=document.createElement('a');
+    link.href=report.href;
+    link.style.color='var(--volt)';
+    link.textContent='otevřít';
+    ok.replaceChildren('✔ Hotovo. Váš report: ',link,'. Kopie e-mailem se zpracovává samostatně.');
     ok.style.display='block';
   }catch(err){
-    // graceful fallback — neblokujeme uživatele, ale znovu povolíme odeslání
-    form.querySelectorAll('input,button').forEach(el=>el.disabled=false);
-    const ok=document.getElementById('leadOk');
+    controls.forEach(el=>el.disabled=false);
+    ok.textContent='Odeslání se nepodařilo potvrdit. Zkontrolujte připojení a zkuste to prosím znovu.';
+    ok.style.color='var(--bad)';
     ok.style.display='block';
-    ok.textContent='✔ Přijato. Ozveme se vám na e-mail do 24 hodin.';
+    return false;
   }
+  try{window.gaEvent&&gaEvent('lead_odeslan',{komodita:state.kom});}catch(err){ /* analytika nesmí změnit stav přijatého požadavku */ }
   return false;
 }
