@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervovaný příkon a kapacita: jak ve firmě předejít zbytečným nákladům | nepřeplácejte.cz</title>
+<meta name="description" content="Rezervovaný příkon elektřiny ve firmě na VN a VVN od roku 2027: co se mění, jak porovnat smlouvu s naměřenými špičkami a neplatit zbytečně.">
+<link rel="canonical" href="https://nepreplacejte.cz/blog-rezervovany-prikon-vn-vvn-2027.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B232E;--paper:#F2F3F0;--panel:#FFFFFF;--volt:#FFC800;--line:#D9DCD6;--mut:#5B6470;--good:#1B8A5A;--bad:#C9403A;--mono:'IBM Plex Mono',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Archivo',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:16.5px}
+h1,h2,h3{font-family:'Archivo Black',sans-serif;font-weight:400;line-height:1.12}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-family:'Archivo Black',sans-serif;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.logo em{font-style:normal;background:var(--volt);padding:0 5px}
+.navlinks{display:flex;align-items:center;gap:22px}
+.navlinks a{text-decoration:none;font-weight:600;font-size:14.5px}
+.nav-cta{background:var(--ink);color:#fff;padding:11px 20px;font-weight:600;font-size:14px;border:2px solid var(--ink);text-decoration:none;display:inline-block}
+.nav-cta:hover{background:var(--volt);color:var(--ink)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+footer{background:var(--ink);color:#8A95A1;padding:40px 0;font-size:13px;margin-top:80px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .flogo{font-family:'Archivo Black',sans-serif;color:#fff;font-size:17px}
+footer .flogo em{font-style:normal;background:var(--volt);color:var(--ink);padding:0 4px}
+footer a{color:#fff}
+footer p{max-width:62ch;margin-top:10px;line-height:1.6}
+/* article */
+.art{max-width:760px;margin:0 auto;padding:44px 24px 0}
+.art h1{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.01em;margin:10px 0 16px}
+.art .perex{font-size:19px;color:var(--mut);margin-bottom:14px}
+.art .meta{font-family:var(--mono);font-size:12.5px;color:var(--mut);border-bottom:1.5px solid var(--ink);padding-bottom:22px;margin-bottom:34px}
+.art h2{font-size:clamp(21px,2.6vw,27px);margin:42px 0 14px}
+.art p{margin-bottom:16px}
+.art ul,.art ol{margin:0 0 16px 22px}
+.art li{margin-bottom:8px}
+.art table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px;margin:20px 0 26px}
+.art th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid var(--ink);padding:8px 10px 8px 0}
+.art td{padding:10px 10px 10px 0;border-bottom:1px solid #E3E5E0}
+.art tr.hot td{background:#FFF7DC}
+.hl{background:linear-gradient(transparent 58%,var(--volt) 58%,var(--volt) 92%,transparent 92%)}
+.ctabox{background:var(--ink);color:#fff;padding:28px 30px;margin:42px 0}
+.ctabox h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;margin-bottom:8px}
+.ctabox p{color:#AEB6BE;font-size:15px;margin-bottom:18px}
+.btn-volt{background:var(--volt);color:var(--ink);padding:13px 24px;font-weight:700;font-size:15px;text-decoration:none;display:inline-block;border:2px solid var(--volt)}
+.btn-volt:hover{background:#fff;border-color:#fff}
+.note{font-family:var(--mono);font-size:11.5px;color:var(--mut);border-top:1.5px dashed var(--line);padding-top:18px;margin:44px 0 0;line-height:1.7}
+/* blog index */
+.bhero{padding:50px 0 34px;border-bottom:1.5px solid var(--ink)}
+.bhero h1{font-size:clamp(30px,4.4vw,46px)}
+.bhero p{color:var(--mut);max-width:60ch;margin-top:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:40px 0}
+.card{background:var(--panel);border:1.5px solid var(--ink);padding:26px 26px 22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:box-shadow .15s}
+.card:hover{box-shadow:6px 6px 0 var(--volt)}
+.card .k{font-family:var(--mono);font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.card h2{font-size:20px}
+.card p{color:var(--mut);font-size:14.5px}
+.card .more{font-family:var(--mono);font-size:12.5px;margin-top:auto}
+/* glossary */
+.gwrap{max-width:820px;margin:0 auto;padding:44px 24px 0}
+.gwrap h1{font-size:clamp(30px,4.4vw,44px);margin-bottom:14px}
+.gwrap .glead{color:var(--mut);max-width:62ch;margin-bottom:30px}
+.gidx{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:38px}
+.gidx a{font-family:var(--mono);font-size:12.5px;border:1.5px solid var(--ink);padding:6px 11px;text-decoration:none;background:#fff}
+.gidx a:hover{background:var(--volt)}
+.term{background:var(--panel);border:1.5px solid var(--ink);padding:20px 24px;margin-bottom:-1.5px;scroll-margin-top:20px}
+.term h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:17.5px;margin-bottom:8px}
+.term p{font-size:15px;color:#333B46}
+.term .rel{font-family:var(--mono);font-size:12px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.navlinks{gap:14px}}
+/* mobilní menu (hamburger) */
+.nav-burger{display:none;background:#fff;border:1.5px solid var(--ink);color:var(--ink);font-size:19px;line-height:1;padding:8px 13px;cursor:pointer;font-family:inherit}
+@media(max-width:720px){
+nav{position:relative}
+.nav-burger{display:block}
+.navlinks{display:none;position:absolute;top:calc(100% - 8px);left:0;right:0;z-index:60;background:var(--panel);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:4px 0}
+.navlinks.open{display:flex}
+.navlinks a{padding:13px 20px;border-bottom:1px solid var(--line)}
+.navlinks a.nav-cta,.navlinks .nav-cta{margin:10px 16px 12px;text-align:center;padding:13px 20px;border-bottom:none}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Rezervovaný příkon a kapacita: jak ve firmě předejít zbytečným nákladům", "description": "Rezervovaný příkon elektřiny ve firmě na VN a VVN od roku 2027: co se mění, jak porovnat smlouvu s naměřenými špičkami a neplatit zbytečně.", "datePublished": "2026-12-29", "inLanguage": "cs", "author": {"@type": "Organization", "name": "nepřeplácejte.cz"}, "mainEntityOfPage": "https://nepreplacejte.cz/blog-rezervovany-prikon-vn-vvn-2027.html"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Týká se změna rezervovaného příkonu i firmy na nízkém napětí?", "acceptedAnswer": {"@type": "Answer", "text": "Popsaná změna struktury plateb platí pro odběry na hladinách VN a VVN, odběrů na nízkém napětí se netýká. Napěťovou hladinu najdete ve smlouvě o připojení nebo na faktuře za distribuci. Firma s více odběrnými místy by ji měla zkontrolovat u každého zvlášť."}}, {"@type": "Question", "name": "Vyplatí se rezervovaný příkon co nejvíc snížit?", "acceptedAnswer": {"@type": "Answer", "text": "Ne automaticky. Nižší hodnota může narazit na skutečné špičky nebo plánované rozšíření výroby a pozdější navýšení nemusí být rychlé ani bezplatné. Rozhodujte až podle naměřených dat, výhledu provozu a podmínek distributora."}}]}</script>
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <a class="logo" href="index.html">nepřeplácejte<em>.cz</em></a>
+    <button class="nav-burger" aria-label="Otevřít menu" aria-expanded="false" onclick="var n=document.querySelector('.navlinks');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+    <div class="navlinks">
+      <a href="blog.html">Blog</a>
+      <a href="slovnik.html">Slovník</a>
+      <a class="nav-cta" href="index.html#analyzer">Spustit kontrolu</a>
+    </div>
+  </nav>
+</header>
+
+<article class="art">
+  <div class="eyebrow">Regulované platby · elektřina</div>
+  <h1>Rezervovaný příkon a kapacita: jak ve firmě předejít zbytečným nákladům</h1>
+  <p class="perex">Rezervovaný příkon elektřiny je pro firmu na VN nebo VVN od roku 2027 údaj, který stojí za kontrolu. Projděte smlouvu o připojení, porovnejte ji s naměřenými špičkami a teprve potom rozhodujte o změně.</p>
+  <div class="meta mono">29. 12. 2026 · zdroj pravidel: ERÚ · <a href="blog.html">← všechny články</a></div>
+
+<p>Při nákupu elektřiny se firmy soustředí na cenu za MWh. Faktura má ale i část, o které dodavatel nerozhoduje: regulované platby za distribuci. Jak se liší od ceny komodity, vysvětluje článek o <a href="blog-silova-elektrina-na-fakture.html">silové elektřině na faktuře</a>. U odběrů na vyšším napětí do regulované části patří i platby navázané na výkon, tedy na to, kolik elektřiny můžete nebo skutečně potřebujete odebírat v jednom okamžiku.</p>
+
+<h2>Co se od 1. 1. 2027 mění na VN a VVN</h2>
+<p>Dosavadní platby za <strong>rezervovanou kapacitu a její překročení</strong> nahrazuje dvojice údajů: <strong>rezervovaný příkon</strong> sjednaný ve smlouvě o připojení a <strong>maximální odebraný výkon</strong>, tedy to, co se na odběrném místě skutečně naměří. Změna struktury se netýká odběrů na nízkém napětí.</p>
+<table>
+<tr><th>Oblast</th><th>Do konce roku 2026</th><th>Od roku 2027</th></tr>
+<tr class="hot"><td>Platby navázané na výkon</td><td>Rezervovaná kapacita a její překročení</td><td>Rezervovaný příkon a maximální odebraný výkon</td></tr>
+<tr><td>Odběry na NN</td><td colspan="2">Tato změna struktury se jich netýká</td></tr>
+</table>
+<p>Praktický důsledek: hodnota ve smlouvě o připojení, kterou firma mohla roky brát jako technický údaj, si zaslouží stejnou pozornost jako smlouva s dodavatelem. Sazby a přesný způsob výpočtu si ověřte v cenovém výměru ERÚ pro svého distributora a hladinu napětí. K nové struktuře je na webu úřadu i <a href="https://eru.gov.cz/inovace-tarifni-struktury-v-ramci-prenosove-soustavy-distribucni-soustavy-na-napetovych-hladinach">vysvětlení a kalkulátor</a>.</p>
+
+<h2>Porovnejte smlouvu s naměřenými špičkami</h2>
+<p>Bez dat nelze říct, jestli je váš příkon nastavený dobře. Potřebujete tyto podklady:</p>
+<ol>
+<li><strong>Smlouvu o připojení</strong> pro každé odběrné místo a v ní sjednaný rezervovaný příkon a napěťovou hladinu.</li>
+<li><strong>Průběhová data z měření</strong>, ideálně za celý rok, aby byla vidět sezóna, odstávky i nejsilnější měsíce.</li>
+<li><strong>Měsíční maxima</strong> a u každého vysokého i příčinu: běžný provoz, souběžný rozjezd strojů, zkoušku, poruchu.</li>
+<li><strong>Výhled provozu:</strong> nové linky, tepelná čerpadla, nabíjení vozidel, chlazení, nebo naopak útlum výroby.</li>
+</ol>
+<p>Pak položte smlouvu a data vedle sebe. Pokud se maxima dlouhodobě drží hluboko pod sjednaným příkonem, je na místě prověřit, zda firma nedrží zbytečnou rezervu. Pokud se k němu přibližují nebo ho přesahují, řešte nejprve provoz a podmínky smlouvy. Jediná neobvyklá špička přitom není totéž co pravidelné denní maximum.</p>
+
+<h2>Špičky se dají řídit, příkon měňte opatrně</h2>
+<p>První možnost je provozní a smlouvy se nedotýká. Spotřebiče s velkým odběrem nemusí startovat současně. Ohřev, chlazení nebo nabíjení lze někdy posunout mimo hodiny, kdy běží hlavní výroba. Vyplatí se určit, kdo maxima sleduje a kdo smí plán směn či rozjezdů změnit. Jak se tvar odběru liší mezi nepřetržitým a směnným provozem, rozebíráme u <a href="blog-cena-energie-vyrobni-firma.html">energií ve výrobní firmě</a>.</p>
+<p>Druhou možností je úprava rezervovaného příkonu. Tady postupujte pomaleji. Snížení může být těžké vrátit: nové navýšení znamená žádost u distributora, může být spojené s poplatkem a volná kapacita v místě není samozřejmost. Před podáním si proto u distributora ověřte:</p>
+<ul>
+<li>za jakých podmínek a od kdy lze hodnotu změnit,</li>
+<li>co se stane při překročení sjednaného příkonu,</li>
+<li>jak by probíhalo a kolik by stálo pozdější navýšení,</li>
+<li>zda se změna dotkne i výrobny, například fotovoltaiky na stejném místě.</li>
+</ul>
+<p>Jste-li v pronajatých prostorách, zjistěte také, kdo smlouvu o připojení uzavřel. Nájemce nemusí mít právo příkon měnit, i když náklad nakonec nese.</p>
+
+<h2>Oddělte dvě kontroly: distribuci a nákup</h2>
+<p>Úprava příkonu nezmění cenu silové elektřiny a výhodná fixace zase neopraví špatně nastavený příkon. Obě položky proto kontrolujte zvlášť a v rozpočtu je veďte odděleně. Pojmy z faktury najdete ve <a href="slovnik.html">slovníku</a>, cenu a způsob nákupu komodity prověří <a href="index.html#analyzer">kalkulačka</a>. Ta rezervovaný příkon neposuzuje.</p>
+
+  <div class="ctabox">
+  <h3>Zkontrolujte si i cenu samotné elektřiny</h3>
+  <p>Za 2 minuty zjistíte, jestli je vaše cena komodity ve férovém rozmezí a jestli vám sedí způsob nákupu — na reálných datech OTE a PXE/EEX.</p>
+  <a class="btn-volt" href="index.html#analyzer">Spustit kontrolu →</a>
+</div>
+  <h2>Časté otázky</h2>
+  <h2>Týká se změna rezervovaného příkonu i firmy na nízkém napětí?</h2><p>Popsaná změna struktury plateb platí pro odběry na hladinách VN a VVN, odběrů na nízkém napětí se netýká. Napěťovou hladinu najdete ve smlouvě o připojení nebo na faktuře za distribuci. Firma s více odběrnými místy by ji měla zkontrolovat u každého zvlášť.</p><h2>Vyplatí se rezervovaný příkon co nejvíc snížit?</h2><p>Ne automaticky. Nižší hodnota může narazit na skutečné špičky nebo plánované rozšíření výroby a pozdější navýšení nemusí být rychlé ani bezplatné. Rozhodujte až podle naměřených dat, výhledu provozu a podmínek distributora.</p>
+  <p class="note">Publikováno: 29. 12. 2026 · Autor: nepřeplácejte.cz · Primární zdroje: <a href="https://eru.gov.cz/inovace-tarifni-struktury-v-ramci-prenosove-soustavy-distribucni-soustavy-na-napetovych-hladinach">ERÚ — inovace tarifní struktury</a>, <a href="https://eru.gov.cz/energeticky-regulacni-vestnik-132026">Energetický regulační věstník 13/2026</a>. Závazné jsou cenové výměry ERÚ, smlouva o připojení a podmínky distributora. Článek má informativní charakter a nenahrazuje individuální poradenství.</p>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="flogo">nepřeplácejte<em>.cz</em></div>
+      <p>Kontrola nákupu energií pro firmy. Nejsme dodavatel ani makléř konkrétní značky — počítáme z dat trhu. Obsah má informativní charakter a nenahrazuje individuální poradenství.</p>
+    </div>
+    <div class="mono" style="font-size:12px;line-height:2">
+      <a href="blog.html">Blog</a> · <a href="slovnik.html">Slovník pojmů</a><br>
+      info@nepreplacejte.cz<br>
+      Data: OTE · PXE/EEX · ERÚ · energy-charts.info (CC BY 4.0)<br>
+      © 2026 nepřeplácejte.cz
+    </div>
+  </div>
+</footer>
+<script src="assets/consent.js" defer></script>
+</body>
+</html>
