@@ -36,8 +36,8 @@ const CONFIG = {
    ===================================================================== */
 let EURCZK = CONFIG.eurczk;
 let DATA_ASOF = CONFIG.asof;   // datum vestavěného snímku (fallback)
-let eleBenchmarkSource = 'vestavěný příklad · červen 2026';
-let gasBenchmarkSource = 'vestavěný příklad · červen 2026';
+let eleBenchmarkSource = '11. 6. 2026';
+let gasBenchmarkSource = '11. 6. 2026';
 let spotSnapshot = null;
 let liveSpotEur = null;
 const MARGIN_FIX = CONFIG.margin.eleFix;    // Kč/MWh — obvyklá marže dodavatele u fixu
@@ -88,19 +88,49 @@ function fairRange(calNowEur, offset){
 }
 
 /* ---------------- ticker: živá data ---------------- */
+// Jednorázově ověřené závěrečné kotace EEX, 29. 12. 2026.
+// CAL27/CAL28 elektřina mají vlastní datum a po načtení denní historie
+// převezmou novější dostupnou kotaci pro stejný kontrakt.
+// TTF není český PXE plyn; nemíchat s podkladem pro výpočet férového fixu.
+const tickerPower = {
+  'CAL-27': { eur: 139.60, date: '2026-12-29' },
+  'CAL-28': { eur: 114.02, date: '2026-12-29' }
+};
+const tickerTTF = { eur: 56.787, date: '2026-12-29' };
+function tickerQuote(q){
+  return '~'+q.eur.toLocaleString('cs-CZ',{maximumFractionDigits:2})+' EUR/MWh · '+new Date(q.date+'T12:00:00').toLocaleDateString('cs-CZ');
+}
 function renderTicker(){
   const live = liveSpotEur !== null;
   const spotToday = live ? Math.round(liveSpotEur*EURCZK) : (spotSnapshot ?? SPOT_TODAY_FALLBACK);
   const items = [
     [live ? 'OTE denní trh dnes Ø' : spotSnapshot !== null ? 'OTE poslední dostupný Ø' : 'OTE denní trh Ø · 11. 6. 2026', fmt(spotToday)+' Kč/MWh'+(live?' · živě':'')],
-    ['Orientační fix plyn (komodita) · '+gasBenchmarkSource, fmt(GAS_FAIR[0])+'–'+fmt(GAS_FAIR[1])+' Kč/MWh'],
-    ['Orientační fix elektřina (silová) · '+eleBenchmarkSource, fmt(ELE_FAIR[0])+'–'+fmt(ELE_FAIR[1])+' Kč/MWh'],
+    ['EEX/PXE CAL27 base CZ',tickerQuote(tickerPower['CAL-27'])],
+    ['EEX/PXE CAL28 base CZ',tickerQuote(tickerPower['CAL-28'])],
+    ['Plyn TTF CAL27',tickerQuote(tickerTTF)],
+    ['Férový fix plyn (komodita)'+(gasBenchmarkSource?' · '+gasBenchmarkSource:''), fmt(GAS_FAIR[0])+'–'+fmt(GAS_FAIR[1])+' Kč/MWh'],
+    ['Férový fix elektřina (silová)'+(eleBenchmarkSource?' · '+eleBenchmarkSource:''), fmt(ELE_FAIR[0])+'–'+fmt(ELE_FAIR[1])+' Kč/MWh'],
     ['Spot Ø 2025 (OTE)','2 400 Kč/MWh']
   ];
   let html = items.map(i=>`<span>${i[0]} <b>${i[1]}</b></span>`).join('·');
   document.getElementById('ticker').innerHTML = html + ' · ' + html;
 }
 renderTicker();
+// Pouze skutečné novější kotace stejného kontraktu v existující denní řadě.
+(async function(){
+  try{
+    const r = await fetch('data/cal_history.csv',{cache:'no-store'});
+    if(!r.ok) return;
+    for(const line of (await r.text()).split(/\r?\n/)){
+      const [date,commodity,contract,raw] = line.split(',');
+      const q = tickerPower[contract], eur = Number(raw);
+      if(commodity==='ele' && q && /^\d{4}-\d{2}-\d{2}$/.test(date) && date>q.date && raw && Number.isFinite(eur)){
+        tickerPower[contract] = {eur,date};
+      }
+    }
+    renderTicker();
+  }catch(e){ /* zůstávají poslední ověřené, datované hodnoty */ }
+})();
 
 /* ---------------- externí data z pipeline ----------------
    GitHub Action denně publikuje data/data.json — pokud existuje,
@@ -117,7 +147,7 @@ renderTicker();
     if(d.eurczk) EURCZK = d.eurczk;
     const snapshotDate = d.asof && Number.isFinite(Date.parse(d.asof)) ? new Date(d.asof).toLocaleDateString('cs-CZ') : null;
     if(snapshotDate) DATA_ASOF = snapshotDate;
-    const sourceLabel = snapshotDate ? 'datový snímek '+snapshotDate : 'datum snímku neuvedeno';
+    const sourceLabel = snapshotDate || 'datum neuvedeno';
     if(d.ele){
       if(d.ele.spot_y)  SPOT_Y = d.ele.spot_y;
       if(d.ele.cal)     CAL = d.ele.cal;
